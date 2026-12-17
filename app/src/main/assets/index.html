@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="phone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Stereo</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/tv.css">
+<link rel="stylesheet" href="css/phone.css">
+<script src="hls.min.js"></script>
+</head>
+<body>
+
+<div class="unit off" id="unit">
+  <div class="brand">
+    <b>World Stereo</b>
+    <span class="brand-right">
+      <button class="btn city theme" id="themeBtn" title="Choose a theme (T steps to the next one)" aria-label="Theme">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="btn city" id="cityBtn" title="Choose a city (C)">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></svg>
+        <span id="cityLbl">City</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </span>
+  </div>
+
+  <div class="top">
+    <div class="side left">
+      <button class="btn power" id="power" title="Power (Space)" aria-label="Power">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M7.2 6.4a7.5 7.5 0 1 0 9.6 0"/></svg>
+      </button>
+      <div class="knob-wrap">
+        <div class="knob-ring" id="knobRing">
+          <div class="knob" id="knob" tabindex="0" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" title="Volume"><i id="knobMark"></i></div>
+        </div>
+        <span class="label">Volume</span>
+      </div>
+      <div class="vol-btns">
+        <button class="btn" id="volUp" title="Volume up" aria-label="Volume up"><svg class="ico solid" viewBox="0 0 28 22" aria-hidden="true"><path d="M14 4l11 14H3z"/></svg></button>
+        <span class="label">Volume</span>
+        <button class="btn" id="volDown" title="Volume down" aria-label="Volume down"><svg class="ico solid" viewBox="0 0 28 22" aria-hidden="true"><path d="M14 18L3 4h22z"/></svg></button>
+      </div>
+    </div>
+
+    <div class="lcd" id="lcd" aria-live="polite">
+      <div class="lcd-top">
+        <div class="flags">
+          <span class="flag" id="flagFM">FM</span>
+          <span class="flag" id="flagAM">AM</span>
+          <span class="flag" id="flagST">STEREO</span>
+          <span class="flag" id="flagMute">MUTE</span>
+          <span class="flag dead" id="flagDead" title="This station did not respond to the last check">NO REPLY</span>
+        </div>
+        <span id="clock">--:--</span>
+      </div>
+      <div class="lcd-main">
+        <div class="freq"><span id="freq">--.-</span><small id="unitLbl">MHz</small></div>
+        <div class="ident">
+          <div class="call" id="call">----</div>
+          <div class="name" id="name">&nbsp;</div>
+          <div class="genre" id="genre">&nbsp;</div>
+        </div>
+      </div>
+      <div class="song" id="song">
+        <span id="songTxt">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+          <span id="songStr"></span>
+        </span>
+      </div>
+      <div class="lcd-bottom">
+        <span><span class="status" id="status">OFF</span>
+          <a class="fallback" id="fallback" href="#" target="_blank" rel="noopener">OPEN STATION PLAYER</a></span>
+        <span id="volText">SET A &middot; VOL 60</span>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="side right">
+      <div class="row">
+        <button class="btn seek" id="seekDown" title="Seek down" aria-label="Seek down"><svg class="ico solid" viewBox="0 0 30 22" aria-hidden="true"><path d="M14 3v16L2 11zM28 3v16L16 11z"/></svg></button>
+        <button class="btn seek" id="seekUp" title="Seek up" aria-label="Seek up"><svg class="ico solid" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 3v16l12-8zM16 3v16l12-8z"/></svg></button>
+      </div>
+      <span class="label">Seek</span>
+      <button class="btn" id="band" style="width:100%" title="Switch AM / FM (B)">BAND</button>
+      <button class="btn" id="mute" style="width:100%" title="Mute (M)">MUTE</button>
+      <button class="btn" id="web" style="width:100%" title="Open this station's own web player (W)">WEB</button>
+    </div>
+  </div>
+
+  <div class="dial" id="dial"><div class="scale" id="scale"><div class="needle" id="needle"></div></div></div>
+
+  <div class="presets" id="presets"></div>
+  <div class="preset-tools">
+    <div class="sets" id="sets" role="group" aria-label="Preset set"><span class="label">Set</span></div>
+    <span class="hint" id="editHint"></span>
+    <button class="btn small" id="resetPresets" hidden title="Put the original presets back for this set">RESET SET</button>
+    <button class="btn small" id="editPresets" title="Choose which station each preset button plays (E)">EDIT PRESETS</button>
+    <button class="btn small" id="editStation" title="Change this station's stream link, name or website">EDIT STATION</button>
+    <button class="btn small" id="helpBtn" title="Remote controls and tips (H)">HELP</button>
+    <button class="btn small" id="diagBtn" title="Check which stations still answer (D)">CHECK</button>
+  </div>
+</div>
+
+<dialog class="panel cities" id="cityDlg" aria-labelledby="cityTitle">
+  <h2 id="cityTitle">Choose a city</h2>
+  <div id="cityList"></div>
+  <form method="dialog" class="close"><button class="btn small">CLOSE</button></form>
+</dialog>
+
+<dialog class="panel cities" id="themeDlg" aria-labelledby="themeTitle">
+  <h2 id="themeTitle">Choose a theme</h2>
+  <div class="theme-grid" id="themeList"></div>
+  <form method="dialog" class="close"><button class="btn small">CLOSE</button></form>
+</dialog>
+
+<dialog class="panel help" id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">Touch controls</h2>
+  <table>
+    <tr><td><kbd>Tap</kbd></td><td>Press a button or preset</td></tr>
+    <tr><td><kbd>Hold a preset</kbd></td><td>Store the current station on it</td></tr>
+    <tr><td><kbd>Drag the dial</kbd></td><td>Slide the needle; let go to tune the nearest station</td></tr>
+    <tr><td><kbd>Tap the dial</kbd></td><td>Tune the station nearest that spot</td></tr>
+    <tr><td><kbd>Swipe the display</kbd></td><td>Seek to the next / previous station</td></tr>
+    <tr><td><kbd>Swipe the presets</kbd></td><td>Next / previous preset set (A&ndash;D)</td></tr>
+    <tr><td><kbd>Turn the knob</kbd></td><td>Drag your finger around it to set the volume</td></tr>
+    <tr><td><kbd>Back</kbd></td><td>Close a window or leave edit mode; press twice to switch off and exit</td></tr>
+  </table>
+  <p>Your phone's volume buttons set the overall volume. The radio keeps playing when you press Home or lock the screen; tap the World Stereo notification to come back.</p>
+  <form method="dialog" class="close"><button class="btn small" autofocus>CLOSE</button></form>
+</dialog>
+
+<dialog class="panel diag" id="diagDlg" aria-labelledby="diagTitle">
+  <h2 id="diagTitle">Station check</h2>
+  <div class="dlg-actions" style="margin-top:0">
+    <button class="btn small" id="diagCity" type="button">CHECK THIS CITY</button>
+    <button class="btn small" id="diagAll" type="button">CHECK ALL CITIES</button>
+    <button class="btn small" id="diagStop" type="button" hidden>STOP</button>
+  </div>
+  <div class="prog"><i id="diagProg"></i></div>
+  <p class="msg" id="diagMsg">Each station is tried silently. Keep this window in view while it runs.</p>
+  <div class="diag-list" id="diagList"></div>
+  <form method="dialog" class="close"><button class="btn small">CLOSE</button></form>
+</dialog>
+
+<dialog class="panel station" id="stationDlg" aria-labelledby="stationTitle">
+  <h2 id="stationTitle">Edit station</h2>
+  <label class="field">Stream link (the direct audio address, not a web page)
+    <input type="url" id="stUrl" spellcheck="false" autocomplete="off"></label>
+  <label class="field">Name
+    <input type="text" id="stName" maxlength="60" autocomplete="off"></label>
+  <label class="field">Style / genre
+    <input type="text" id="stGenre" maxlength="40" autocomplete="off"></label>
+  <label class="field">Station website
+    <input type="url" id="stSite" spellcheck="false" autocomplete="off"></label>
+  <p class="msg" id="stMsg"></p>
+  <div class="dlg-actions">
+    <button class="btn small" id="stTest" type="button">TEST LINK</button>
+    <button class="btn small" id="stRestore" type="button" title="Put back the details this station came with">RESTORE ORIGINAL</button>
+    <span class="gap"></span>
+    <button class="btn small" id="stCancel" type="button">CANCEL</button>
+    <button class="btn small lit always" id="stSave" type="button">SAVE</button>
+  </div>
+</dialog>
+
+<dialog class="panel tv-picker" id="tvPickerDlg" aria-labelledby="tvPickerTitle">
+  <h2 id="tvPickerTitle">Choose station for preset</h2>
+  <div class="tv-picker-list" id="tvPickerList"></div>
+  <div class="dlg-actions">
+    <button class="btn small" id="tvPickerClear" type="button">CLEAR SLOT</button>
+    <span class="gap"></span>
+    <button class="btn small" id="tvPickerClose" type="button">CANCEL</button>
+  </div>
+</dialog>
+
+<audio id="audio" preload="none"></audio>
+
+<script src="js/stations.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/diag.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/tv.js"></script>
+<script src="js/phone.js"></script>
+</body>
+</html>

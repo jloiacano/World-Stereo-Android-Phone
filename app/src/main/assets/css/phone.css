@@ -1,0 +1,49 @@
+/* Phone (touchscreen) additions. index.html puts class "phone" on <html>. */
+
+html.phone {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+/* Holding a finger on a control must not select text or open a menu. */
+html.phone body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+html.phone input, html.phone select { user-select: text; -webkit-user-select: text; }
+html.phone .btn { touch-action: manipulation; }
+
+/* No amber remote highlight on a touchscreen. */
+html.phone .btn:focus, html.phone .knob:focus, html.phone .dial:focus, html.phone .tbtn:focus { outline: none; }
+
+/* Tuning dial: drag along it with a finger. Vertical swipes still scroll. */
+html.phone .dial { height: 4.25rem; touch-action: pan-y; cursor: pointer; }
+html.phone .dial .tick { pointer-events: none; }
+html.phone .dial.dragging .needle { transition: none; }
+html.phone .dial.dragging { border-color: var(--accent); }
+
+/* The display and preset row take sideways swipes. */
+html.phone .lcd, html.phone .presets { touch-action: pan-y; }
+
+/* Bigger touch targets for the small buttons. */
+html.phone .btn.small { min-height: 2.5rem; }
+html.phone .sets .btn.small { min-width: 2.5rem; }
+html.phone .preset { min-height: 4.5rem; }
+
+/* Phone held sideways: a short, wide screen. Shrink so the whole radio fits. */
+@media (orientation: landscape) and (max-height: 520px) {
+  html.phone { font-size: clamp(9px, min(1.45vw, 2.6vh), 14px); }
+  html.phone body { padding: 0.5rem 1rem; }
+  html.phone .lcd { min-height: 11rem; }
+  html.phone .knob-ring { width: 7.5rem; height: 7.5rem; }
+  html.phone .dial { height: 3.5rem; }
+}
+
+/* Phone held upright: trim a little height so the whole radio fits on screen. */
+@media (orientation: portrait) and (max-width: 430px) {
+  html.phone .lcd { min-height: 9.5rem; }
+  html.phone .knob-ring { width: 7.75rem; height: 7.75rem; }
+  html.phone .knob { width: 5.75rem; height: 5.75rem; }
+  html.phone body { padding: 0.25rem 0.5rem; }
+  html.phone .top { gap: 0.625rem; }
+  html.phone .dial, html.phone .presets { margin-top: 0.75rem; }
+}
+
+/* Station picker for EDIT PRESETS: use the whole screen height for the list. */
+html.phone .tv-picker-list { max-height: calc(100vh - 11rem); grid-template-columns: 1fr; }

@@ -1,0 +1,170 @@
+/* ================= THEMES (THEME button, or key T) ================= */
+.on .freq { color: var(--lcd-big, inherit); }
+.on .call { color: var(--lcd-2, inherit); }
+.on .song { color: var(--lcd-3, inherit); }
+.brand-right { display: flex; align-items: center; gap: 0.5rem; }
+.btn.city.theme { padding: 0.375rem 0.625rem; }
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+.theme-grid .tbtn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  letter-spacing: .04em;
+  background: linear-gradient(180deg, #3a3e49, #24272e);
+  color: #cfd3dc;
+  border: 1px solid #111318;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: bold;
+  min-height: 5.5rem;
+}
+.theme-grid .tbtn:hover { filter: brightness(1.15); }
+.theme-grid .tbtn:focus-visible { outline: 2px solid #ff7a2e; outline-offset: 2px; }
+.theme-grid .tbtn.active { border-color: #ffb648; color: #ffb648; }
+.theme-grid .tbtn small {
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: #a3a8b3;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.theme-grid .sw { display: flex; gap: 3px; margin: 2px 0; }
+.theme-grid .sw i {
+  display: inline-block;
+  width: 1.75rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,.22);
+}
+
+/* Old School: 1940s-50s tabletop set */
+:root[data-theme="walnut"] {
+  --bg: #17110c; --bg-glow: #2b1f15;
+  --case: repeating-linear-gradient(91deg, rgba(0,0,0,.10) 0 2px, transparent 2px 9px), repeating-linear-gradient(88deg, rgba(255,220,170,.05) 0 3px, transparent 3px 14px), linear-gradient(180deg, #7b4a25, #4a2912);
+  --edge: #2c1708; --unit-radius: 1.5rem;
+  --label: #e7cf9f; --brand: #f2ddb0;
+  --btn: linear-gradient(180deg, #f3e8cb, #cdbb90); --btn-text: #3b2a17; --btn-border: #5b3a1a; --btn-radius: 0.3rem;
+  --btn-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 #2c1708, 0 3px 4px rgba(0,0,0,.4);
+  --lit-text: #3b2a17; --lit-border: #2c1708; --city-text: #4a2a10; --note: #8a2a12;
+  --tick: #c9a56a; --knob: radial-gradient(circle at 35% 30%, #f6e2a0, #b58a34 55%, #5e4311);
+  --knob-edge: #2c1708; --knob-ring1: #2c1708; --knob-ring2: #a8843a; --knob-mark: #2c1708;
+  --lcd-face: radial-gradient(ellipse at 50% 40%, #fbeebd, #e2c273 75%, #b98f3e); --lcd-border: #a8843a; --lcd-radius: 0.9rem;
+  --lcd-shadow: inset 0 0 1rem rgba(90,50,10,.55), 0 0 0 2px #2c1708;
+  --lcd: #3a2410; --lcd-glow: none; --lcd-off: rgba(58,36,16,.45);
+  --lcd-ok: #2f6b2a; --lcd-bad: #a01414; --glow-ok: none; --glow-bad: none;
+  --dial-bg: linear-gradient(180deg, #f5e6b5, #dcc07a); --dial-shadow: inset 0 0 0.6rem rgba(90,50,10,.5); --dial-ink: #4a3015;
+  --accent: #b3261e; --accent-glow: rgba(179,38,30,.35); --needle-off: #6b3a30;
+  --panel-head: #f2ddb0;
+}
+:root[data-theme="walnut"] .off .lcd, :root[data-theme="walnut"] .off .dial { filter: brightness(.55) saturate(.7); }
+
+/* Seventies Receiver */
+:root[data-theme="seventies"] {
+  --cheek: 1rem;
+  --bg: #14120f; --bg-glow: #26221b;
+  --case: linear-gradient(90deg, #6f4221 0, #4a2912 var(--cheek), transparent var(--cheek), transparent calc(100% - var(--cheek)), #4a2912 calc(100% - var(--cheek)), #6f4221 100%),
+          repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 1px, transparent 1px 3px), linear-gradient(180deg, #ddd0ad, #b5a379);
+  --edge: #3a2210; --unit-radius: 0.5rem;
+  --label: #4a4232; --brand: #2c2a25;
+  --btn: linear-gradient(180deg, #f6f3ea, #beb8a6); --btn-text: #2c2a25; --btn-border: #7d7562; --btn-radius: 0.2rem;
+  --btn-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,.4);
+  --lit-text: #2c2a25; --lit-border: #2c2a25; --city-text: #2c2a25; --note: #9a4a00;
+  --tick: #6b6452; --knob: radial-gradient(circle at 35% 30%, #ffffff, #c4c1b6 55%, #77736a);
+  --knob-edge: #6b6452; --knob-ring1: #8a826e; --knob-ring2: #5d5747; --knob-mark: #2c2a25;
+  --lcd-face: linear-gradient(180deg, #06101d, #0c2038); --lcd-border: #1c1a15; --lcd-radius: 0.2rem;
+  --lcd: #9fdcff; --lcd-glow: 0 0 0.6rem rgba(120,200,255,.6); --lcd-off: rgba(159,220,255,.10); --lcd-2: #ffffff;
+  --dial-bg: linear-gradient(180deg, #06101d, #0c2038); --dial-ink: #bfe6ff;
+  --accent: #ff8a1f; --accent-text: #a04e00; --accent-glow: rgba(255,138,31,.45); --needle-off: #5a3a1c;
+  --panel-head: #9fdcff;
+}
+:root[data-theme="seventies"] .unit { padding-left: calc(var(--cheek) + 1rem); padding-right: calc(var(--cheek) + 1rem); }
+@media (max-width: 430px) { :root[data-theme="seventies"] { --cheek: 0.5rem; } :root[data-theme="seventies"] .unit { padding-left: 1.1rem; padding-right: 1.1rem; } }
+
+/* Eighties Hi-Fi */
+:root[data-theme="hifi"] {
+  --bg: #121315; --bg-glow: #24262a;
+  --case: repeating-linear-gradient(0deg, rgba(255,255,255,.28) 0 1px, transparent 1px 3px), linear-gradient(180deg, #d5d8dc, #a3a7ad);
+  --edge: #70747a; --unit-radius: 0.35rem;
+  --label: #3a3d42; --brand: #1a1c1f;
+  --btn: linear-gradient(180deg, #33363b, #111214); --btn-text: #eceef0; --btn-border: #000; --btn-radius: 0.15rem;
+  --btn-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 2px rgba(0,0,0,.5);
+  --lit-text: #ffffff; --lit-border: #9aa0a8; --city-text: #ff5148; --note: #3ff5c8;
+  --tick: #5d6168; --knob: radial-gradient(circle at 35% 30%, #ffffff, #b9bdc4 55%, #6a6e75);
+  --knob-edge: #54585e; --knob-ring1: #54585e; --knob-ring2: #8d9198; --knob-mark: #1a1c1f;
+  --lcd-face: #04110d; --lcd-border: #000; --lcd-radius: 0.15rem;
+  --lcd: #3ff5c8; --lcd-glow: 0 0 0.5rem rgba(63,245,200,.65); --lcd-off: rgba(63,245,200,.09); --lcd-2: #ff5148; --lcd-3: #c6fff0; --lcd-ok: #3ff5c8;
+  --dial-bg: #0b0c0e; --dial-ink: #eceef0;
+  --accent: #ff3b30; --accent-glow: rgba(255,59,48,.55); --needle-off: #5a1c18;
+  --panel-head: #3ff5c8;
+}
+
+/* Synthwave */
+:root[data-theme="synth"] {
+  --bg: #0b0418; --bg-glow: #1d0b3a;
+  --case: linear-gradient(90deg, #ffd34f, #ff7a2e, #ff4fd8, #7a3fd0, #7df9ff) bottom / 100% 0.25rem no-repeat, linear-gradient(180deg, #2c1150, #11052b);
+  --edge: #ff4fd8; --unit-radius: 0.7rem;
+  --case-shadow: 0 0 1.4rem rgba(255,79,216,.35), 0 1.875rem 3.75rem rgba(0,0,0,.6);
+  --label: #c79cff; --brand: #7df9ff;
+  --btn: linear-gradient(180deg, #3d1b6b, #1d0b3c); --btn-text: #7df9ff; --btn-border: rgba(125,249,255,.45); --btn-radius: 0.3rem;
+  --btn-shadow: 0 0 0.4rem rgba(125,249,255,.25);
+  --lit-text: #ffffff; --lit-border: #7df9ff; --city-text: #7df9ff; --note: #ffd34f;
+  --tick: #6a3fb0; --knob: radial-gradient(circle at 35% 30%, #7a3fd0, #2d1260 60%, #150630);
+  --knob-edge: #150630; --knob-ring1: #150630; --knob-ring2: #7df9ff; --knob-mark: #c79cff;
+  --lcd-face: linear-gradient(rgba(255,79,216,.10) 1px, transparent 1px) 0 0 / 100% 0.75rem, linear-gradient(90deg, rgba(255,79,216,.10) 1px, transparent 1px) 0 0 / 0.75rem 100%, linear-gradient(180deg, #080118, #1a0638);
+  --lcd-border: #7df9ff; --lcd-shadow: 0 0 0.6rem rgba(125,249,255,.45), inset 0 0 1rem rgba(0,0,0,.7);
+  --lcd: #ff4fd8; --lcd-glow: 0 0 0.6rem rgba(255,79,216,.8); --lcd-off: rgba(255,79,216,.13);
+  --lcd-big: #ffd34f; --lcd-2: #7df9ff; --lcd-3: #ffffff; --lcd-ok: #7df9ff; --glow-ok: 0 0 0.6rem rgba(125,249,255,.6);
+  --dial-bg: #080118; --dial-ink: #7df9ff;
+  --accent: #ff4fd8; --accent-glow: rgba(255,79,216,.7); --needle-off: #5a1c4e;
+  --panel-head: #ff4fd8;
+}
+
+/* Nineties Car Deck */
+:root[data-theme="car"] {
+  --bg: #0a0a0c; --bg-glow: #18181b;
+  --case: linear-gradient(180deg, #151517, #08080a); --edge: #2a2a2e; --unit-radius: 0.5rem;
+  --label: #77777d; --brand: #b9b9bf;
+  --btn: linear-gradient(180deg, #232327, #101012); --btn-text: #8d8d93; --btn-border: #000; --btn-radius: 0.6rem;
+  --btn-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 3px rgba(0,0,0,.6);
+  --lit-text: #d0d0d6; --lit-border: #6a6a70; --city-text: #5cf2e0; --note: #ffd84a;
+  --tick: #4a4a50; --knob: radial-gradient(circle at 35% 30%, #3a3a3f, #17171a 60%, #050506);
+  --knob-edge: #000; --knob-ring1: #050506; --knob-ring2: #3a3a40; --knob-mark: #77777d;
+  --lcd-face: linear-gradient(180deg, #04201d, #06302b); --lcd-border: #000;
+  --lcd: #5cf2e0; --lcd-glow: 0 0 0.45rem rgba(92,242,224,.5); --lcd-off: rgba(92,242,224,.09);
+  --lcd-big: #e9fffb; --lcd-2: #ffd84a; --lcd-3: #9dffb0; --lcd-ok: #9dffb0;
+  --dial-bg: #04201d; --dial-ink: #5cf2e0;
+  --accent: #ff5a36; --accent-glow: rgba(255,90,54,.5); --needle-off: #5a2418;
+  --panel-head: #5cf2e0;
+}
+:root[data-theme="car"] .unit.on .btn { color: #ff5a36; }
+:root[data-theme="car"] .unit.on .btn.city { color: var(--city-text); }
+:root[data-theme="car"] .unit.on .preset.active .c { color: #ffffff; }
+
+/* Studio Minimal */
+:root[data-theme="minimal"] {
+  --bg: #2a2b2e; --bg-glow: #3d3e42;
+  --case: linear-gradient(180deg, #efeee9, #dcdbd4); --edge: #b9b7ae; --unit-radius: 0.7rem;
+  --case-shadow: 0 1.875rem 3.75rem rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  --label: #6b6a64; --brand: #2b2b2b;
+  --btn: linear-gradient(180deg, #fbfaf6, #e7e5dd); --btn-text: #2b2b2b; --btn-border: #bdbbb2; --btn-radius: 1.2rem;
+  --btn-shadow: 0 1px 2px rgba(0,0,0,.18);
+  --lit-text: #2b2b2b; --lit-border: #2b2b2b; --city-text: #2b2b2b; --note: #c2410c;
+  --tick: #a9a79e; --knob: radial-gradient(circle at 35% 30%, #ffffff, #e9e7df 60%, #c4c2b9);
+  --knob-edge: #bdbbb2; --knob-ring1: #d5d3ca; --knob-ring2: #bdbbb2; --knob-mark: #6b6a64;
+  --lcd-face: linear-gradient(180deg, #c3ccb9, #d0d8c6); --lcd-border: #8f9488; --lcd-shadow: inset 0 2px 5px rgba(0,0,0,.25);
+  --lcd: #1d2a1f; --lcd-glow: none; --lcd-off: rgba(29,42,31,.22);
+  --lcd-ok: #1d5b2a; --lcd-bad: #b3261e; --glow-ok: none; --glow-bad: none;
+  --dial-bg: #fbfaf6; --dial-shadow: inset 0 1px 3px rgba(0,0,0,.2); --dial-ink: #2b2b2b;
+  --accent: #e8590c; --accent-text: #c2410c; --accent-glow: rgba(232,89,12,.3); --needle-off: #c9a48f;
+}
+:root[data-theme="minimal"] .on .power { background: #e8590c; color: #fff; border-color: #b84408; }
+:root[data-theme="minimal"] .preset.editing { border-radius: 0.6rem; }

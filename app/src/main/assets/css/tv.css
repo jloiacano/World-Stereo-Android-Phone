@@ -1,0 +1,30 @@
+/* Kept from the TV app: browser-only links are hidden (they would replace the
+   app's page), and the station picker used by EDIT PRESETS. */
+#web, #fallback {
+  display: none !important;
+}
+
+/* TV Station Picker modal for EDIT PRESETS */
+.tv-picker {
+  width: min(44rem, calc(100% - 4rem));
+}
+.tv-picker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 0.5rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 0.25rem;
+}
+.tv-picker-list .btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+}
+.tv-picker-list .btn small {
+  opacity: 0.75;
+  font-size: 0.72rem;
+  margin-left: 0.5rem;
+}
