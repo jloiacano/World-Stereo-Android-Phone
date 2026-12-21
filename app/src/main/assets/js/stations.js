@@ -33,13 +33,15 @@ const CITIES = [
       fm(93.1,  "WXRT", "93XRT Chicago's Finest Rock", "Adult Album Alt", AMP + "audacy-wxrtfmaac-imc", "https://www.audacy.com/stations/wxrt"),
       fm(93.9,  "WLIT", "93.9 Lite FM", "Adult Contemporary", IHR + "zc853", "https://939litefm.iheart.com/"),
       fm(94.7,  "WLS-FM", "94.7 WLS", "Classic Hits", STW + "WLSFM.mp3", "https://www.947wls.com/"),
+      fm(95.1,  "WIIL", "95 WIIL Rock", "Rock", AMP + "alphacorporate-wiilfmmp3-ibc4", "https://www.95wiilrock.com/"),
+      fm(95.5,  "WCHI", "Rock 95.5", "Rock", IHR + "zc857", "https://rock955.iheart.com/"),
       fm(96.3,  "WBBM-FM", "B96", "Top 40", AMP + "audacy-wbbmfmaac-imc", "https://www.audacy.com/stations/b96"),
       fm(97.1,  "WDRV", "The Drive", "Classic Rock", STW + "WDRVFM.mp3", "https://wdrv.com/listen/"),
       fm(98.7,  "WFMT", "Chicago's Classical Experience", "Classical", "https://wfmt.streamguys1.com/main128.aac", "https://www.wfmt.com/listen/"),
       fm(99.5,  "WUSN", "US 99", "Country", AMP + "audacy-wusnfmaac-imc", "https://www.audacy.com/stations/us99"),
       fm(101.1, "WKQX", "Q101", "Alternative", STW + "WKQXFM.mp3", "https://www.q101.com/"),
       fm(101.9, "WTMX", "The Mix", "Hot AC", STW + "WTMXFM.mp3", "https://wtmx.com/listen/"),
-      fm(102.7, "WVAZ", "V103", "R&B", IHR + "zc857", "https://v103.iheart.com/"),
+      fm(102.7, "WVAZ", "V103", "R&B", IHR + "zc865", "https://v103.iheart.com/"),
       fm(103.5, "WKSC", "103.5 KISS FM", "Top 40", IHR + "zc849", "https://1035kissfm.iheart.com/"),
       fm(104.3, "WBMX", "104.3 Jams", "Classic Hip-Hop", AMP + "audacy-wbmxfmaac-imc", "https://www.audacy.com/stations/1043jams"),
       fm(106.3, "WSRB", "Chicago's R&B 106.3", "R&B", "https://ais-sa8.cdnstream1.com/phvh2qaosfo/c2ebyqqdqjx", "https://www.1063chicago.com/"),
@@ -454,4 +456,4 @@ const CITIES = [
     ] },
 ];
 
-const DEFAULT_CITY = "chicago";
+const DEFAULT_CITY = "chicago";

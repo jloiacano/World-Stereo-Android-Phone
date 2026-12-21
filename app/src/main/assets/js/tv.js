@@ -142,7 +142,9 @@
   function getFocusableElements() {
     const dlg = document.querySelector("dialog[open]");
     const root = dlg || document;
-    return Array.from(root.querySelectorAll("button:not([disabled]):not([hidden]), #knob, #dial"))
+    // Text boxes count only inside a window (the station editor).
+    const sel = "button:not([disabled]):not([hidden]), #knob, #dial" + (dlg ? ", input:not([disabled])" : "");
+    return Array.from(root.querySelectorAll(sel))
       .filter(el => {
         if (el.id === "web" || el.id === "fallback") return false;
         // The little station marks inside the tuning dial are mouse targets.
@@ -290,6 +292,10 @@
             setVolAdjust(true);
           } else if (currentFocus.id === "dial") {
             seek(1);
+          } else if (currentFocus instanceof HTMLInputElement) {
+            // OK on a text box brings up the TV's on-screen keyboard.
+            currentFocus.focus();
+            if (window.AndroidTV && window.AndroidTV.showKeyboard) window.AndroidTV.showKeyboard();
           } else if (currentFocus.id === "power") {
             setPower(!power);
           } else {
@@ -301,6 +307,15 @@
     }
 
     if (action !== "down") return;
+
+    // Remote number keys 1-6 are sent here instead of to the page; type
+    // them into a text box that has focus (0, 7, 8 and 9 reach it directly).
+    const typing = document.activeElement instanceof HTMLInputElement ? document.activeElement : null;
+    if (dlg && typing && key >= "1" && key <= "6" && key.length === 1) {
+      typing.setRangeText(key, typing.selectionStart, typing.selectionEnd, "end");
+      typing.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
 
     if (volAdjustMode) {
       if (key === "ArrowUp" || key === "ArrowRight") setVolume(volume + 4);
@@ -410,4 +425,4 @@ window.addEventListener("load", () => {
 setTvFocus($("power"));
 setTimeout(() => setPower(true), 250);
 });
-})();
+})();
