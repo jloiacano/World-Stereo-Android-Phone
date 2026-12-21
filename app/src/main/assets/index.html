@@ -99,6 +99,7 @@
     <button class="btn small" id="resetPresets" hidden title="Put the original presets back for this set">RESET SET</button>
     <button class="btn small" id="editPresets" title="Choose which station each preset button plays (E)">EDIT PRESETS</button>
     <button class="btn small" id="editStation" title="Change this station's stream link, name or website">EDIT STATION</button>
+    <button class="btn small" id="addStation" title="Add a station to this city">ADD STATION</button>
     <button class="btn small" id="helpBtn" title="Remote controls and tips (H)">HELP</button>
     <button class="btn small" id="diagBtn" title="Check which stations still answer (D)">CHECK</button>
   </div>
@@ -147,6 +148,17 @@
 
 <dialog class="panel station" id="stationDlg" aria-labelledby="stationTitle">
   <h2 id="stationTitle">Edit station</h2>
+  <div id="stAddFields" hidden>
+    <div class="field">Band
+      <div class="band-pick" role="group" aria-label="Band">
+        <button class="btn small" id="stFM" type="button">FM</button>
+        <button class="btn small" id="stAM" type="button">AM</button>
+      </div></div>
+    <label class="field"><span>Frequency (<span id="stFreqUnit">MHz</span>)</span>
+      <input type="text" inputmode="decimal" id="stFreq" maxlength="7" autocomplete="off" spellcheck="false"></label>
+    <label class="field">Call sign or short name (shown on the preset buttons)
+      <input type="text" id="stCall" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+  </div>
   <label class="field">Stream link (the direct audio address, not a web page)
     <input type="url" id="stUrl" spellcheck="false" autocomplete="off"></label>
   <label class="field">Name

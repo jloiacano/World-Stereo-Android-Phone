@@ -230,6 +230,9 @@ dialog.panel .close { display: flex; justify-content: flex-end; margin-top: 0.87
 .field input { font-family: inherit; font-size: 1.25em; letter-spacing: 0; color: #cfd3dc; background: #15171c;
   border: 1px solid #4a4e5a; border-radius: 0.3125rem; padding: 0.4375rem 0.5rem; width: 100%; }
 .field input:focus { border-color: var(--accent); outline: none; }
+.band-pick { display: flex; gap: 0.5rem; }
+.band-pick .btn.small { min-width: 4rem; font-size: 0.875rem; }
+.band-pick .btn.small.lit { color: var(--accent-text); border-color: var(--accent); }
 
 /* ---------- responsive layouts ---------- */
 @media (max-aspect-ratio: 7/5), (max-width: 430px) {
@@ -270,4 +273,4 @@ dialog.panel .close { display: flex; justify-content: flex-end; margin-top: 0.87
 .top { grid-template-columns: 1fr 1fr; }
 .freq { font-size: 2.6rem; }
 .presets { grid-template-columns: repeat(2, 1fr); }
-}
+}

@@ -205,18 +205,48 @@ $("diagAll").addEventListener("click", () => runDiag(CITIES.flatMap(c => c.stati
 $("diagStop").addEventListener("click", stopDiag);
 $("diagDlg").addEventListener("close", stopDiag);
 
-/* ---------- station editor ---------- */
+/* ---------- station editor (edit, add and delete) ---------- */
 const stMsg = (text, kind) => { const m = $("stMsg"); m.className = "msg" + (kind ? " " + kind : ""); m.textContent = text; };
+let stBand = "FM", stDeleteArmed = false;
 
+function setStBand(b) {
+  stBand = b;
+  $("stFM").classList.toggle("lit", b === "FM");
+  $("stAM").classList.toggle("lit", b === "AM");
+  $("stFreqUnit").textContent = b === "FM" ? "MHz, e.g. 95.1" : "kHz, e.g. 720";
+}
+
+function armDelete(on) {
+  stDeleteArmed = on;
+  $("stRestore").textContent = on ? "PRESS AGAIN TO DELETE" : "DELETE STATION";
+  $("stRestore").classList.toggle("lit", on);
+  $("stRestore").classList.toggle("always", on);
+}
+
+// s is null when adding a new station to city c.
 function openStation(c, s) {
   stTarget = { c, s };
   stTested = "";
-  $("stationTitle").textContent = "Edit " + s.call + " " + fmtFreq(s) + " " + s.band + " · " + c.city;
-  $("stUrl").value = s.url;
-  $("stName").value = s.name;
-  $("stGenre").value = s.genre;
-  $("stSite").value = s.site || "";
-  stMsg(edits[keyOf(c, s)] ? "This station has been edited on this computer." : "");
+  const adding = !s;
+  $("stAddFields").hidden = !adding;
+  $("stRestore").hidden = adding;
+  $("stRestore").classList.remove("lit", "always");
+  if (adding) {
+    $("stationTitle").textContent = "Add a station to " + c.city;
+    ["stFreq", "stCall", "stUrl", "stName", "stGenre", "stSite"].forEach(id => { $(id).value = ""; });
+    setStBand(current.band);
+    stMsg("Paste the station's direct stream link. A station's web page will not play, but you can put it under Station website.");
+  } else {
+    $("stationTitle").textContent = "Edit " + s.call + " " + fmtFreq(s) + " " + s.band + " · " + c.city;
+    $("stUrl").value = s.url;
+    $("stName").value = s.name;
+    $("stGenre").value = s.genre;
+    $("stSite").value = s.site || "";
+    if (s.custom) armDelete(false);
+    else $("stRestore").textContent = "RESTORE ORIGINAL";
+    $("stRestore").title = s.custom ? "Remove this station you added" : "Put back the details this station came with";
+    stMsg(s.custom ? "You added this station." : edits[keyOf(c, s)] ? "This station has been edited on this device." : "");
+  }
   $("stationDlg").showModal();
 }
 
@@ -234,39 +264,95 @@ async function testStation() {
   else stMsg("No sound from that link. Check that it is the direct stream address, not the station's web page.", "bad");
 }
 
-function saveStation() {
-  if (!stTarget) return;
-  const { c, s } = stTarget;
-  const v = { url: $("stUrl").value.trim(), name: $("stName").value.trim(), genre: $("stGenre").value.trim(), site: $("stSite").value.trim() };
-  if (!validUrl(v.url)) { stMsg("The stream link has to start with http:// or https://", "bad"); return; }
-  if (v.site && !validUrl(v.site)) { stMsg("The website has to start with http:// or https:// (or be left blank).", "bad"); return; }
-  if (!v.name) { stMsg("The station needs a name.", "bad"); return; }
-  const urlChanged = v.url !== s.url;
-  const diff = {};
-  EDITABLE.forEach(f => { s[f] = v[f]; if (v[f] !== s.orig[f]) diff[f] = v[f]; });
-  if (Object.keys(diff).length) edits[keyOf(c, s)] = diff; else delete edits[keyOf(c, s)];
-  if (v.url === stTested) setDead(c, s, false);
-  save();
+function refreshStations(c, s) {
   dialKey = null;
   buildDial();
   buildPresets();
   render();
   updateMediaInfo();
   diagRows.forEach(r => { if (r.s === s && r.el) drawRow(r); });
+}
+
+function addStation(c, v) {
+  const r = FREQ_RANGE[stBand];
+  const freq = Number($("stFreq").value.trim().replace(",", "."));
+  const call = $("stCall").value.trim().toUpperCase();
+  if (!(freq >= r.min && freq <= r.max)) { stMsg(stBand + " frequency has to be between " + r.min + " and " + r.max + ".", "bad"); return; }
+  if (!call) { stMsg("Give the station a call sign or short name, e.g. WIIL. It is shown on the preset buttons.", "bad"); return; }
+  if (c.stations.some(o => o.call === call)) { stMsg(c.city + " already has a station called " + call + ". Pick another name.", "bad"); return; }
+  const s = cleanStation(Object.assign({ band: stBand, freq, call }, v));
+  if (!s) { stMsg("Something in the form is not right. Check the frequency and stream link.", "bad"); return; }
+  s.orig = {};
+  EDITABLE.forEach(f => { s.orig[f] = s[f] || ""; });
+  c.stations.push(s);
+  save();
+  $("stationDlg").close();
+  dialKey = null;
+  goTo(c, s);
+  flash("ADDED " + s.call);
+}
+
+function deleteStation(c, s) {
+  const i = c.stations.indexOf(s);
+  if (i < 0 || !s.custom) return;
+  c.stations.splice(i, 1);
+  const p = presets[c.id];
+  if (p) p.forEach(set => set.forEach((call, j) => { if (call === s.call) set.splice(j, 1, null); }));
+  const l = labels[c.id];
+  if (p && l) p.forEach((set, b) => set.forEach((call, j) => { if (!call && l.at(b)) l.at(b).splice(j, 1, ""); }));
+  delete dead[keyOf(c, s)];
+  delete edits[keyOf(c, s)];
+  if (lastCall[c.id] === s.call) delete lastCall[c.id];
+  diagRows = diagRows.filter(r => r.s !== s);
+  $("stationDlg").close();
+  if (c === city && s === current) { current = firstStation(c); tune(current); }
+  save();
+  refreshStations(c, s);
+  flash("DELETED " + s.call);
+}
+
+function saveStation() {
+  if (!stTarget) return;
+  const { c, s } = stTarget;
+  const v = { url: $("stUrl").value.trim(), name: $("stName").value.trim(), genre: $("stGenre").value.trim(), site: $("stSite").value.trim() };
+  if (!validUrl(v.url)) { stMsg("The stream link has to start with http:// or https://", "bad"); return; }
+  if (v.site && !validUrl(v.site)) { stMsg("The website has to start with http:// or https:// (or be left blank).", "bad"); return; }
+  if (!s) { if (!v.name) v.name = $("stCall").value.trim().toUpperCase(); addStation(c, v); return; }
+  if (!v.name) { stMsg("The station needs a name.", "bad"); return; }
+  const urlChanged = v.url !== s.url;
+  if (s.custom) {
+    EDITABLE.forEach(f => { s[f] = v[f]; s.orig[f] = v[f]; });
+  } else {
+    const diff = {};
+    EDITABLE.forEach(f => { s[f] = v[f]; if (v[f] !== s.orig[f]) diff[f] = v[f]; });
+    if (Object.keys(diff).length) edits[keyOf(c, s)] = diff; else delete edits[keyOf(c, s)];
+  }
+  if (v.url === stTested) setDead(c, s, false);
+  save();
+  refreshStations(c, s);
   $("stationDlg").close();
   if (c === city && s === current && power && urlChanged) { retries = 0; startAudio(); }
 }
 
 $("editStation").addEventListener("click", () => openStation(city, current));
+$("addStation").addEventListener("click", () => openStation(city, null));
+$("stFM").addEventListener("click", () => setStBand("FM"));
+$("stAM").addEventListener("click", () => setStBand("AM"));
 $("stTest").addEventListener("click", testStation);
 $("stSave").addEventListener("click", saveStation);
 $("stCancel").addEventListener("click", () => $("stationDlg").close());
 $("stRestore").addEventListener("click", () => {
-  if (!stTarget) return;
-  const o = stTarget.s.orig;
-$("stUrl").value = o.url;
-$("stName").value = o.name;
-$("stGenre").value = o.genre;
-$("stSite").value = o.site;
-stMsg("The original details are filled in. SAVE to keep them.");
+  if (!stTarget || !stTarget.s) return;
+  const { c, s } = stTarget;
+  if (s.custom) {
+    if (stDeleteArmed) deleteStation(c, s);
+    else { armDelete(true); stMsg("Press DELETE again to remove " + s.call + " from " + c.city + ".", "bad"); }
+    return;
+  }
+  const o = s.orig;
+  $("stUrl").value = o.url;
+  $("stName").value = o.name;
+  $("stGenre").value = o.genre;
+  $("stSite").value = o.site;
+  stMsg("The original details are filled in. SAVE to keep them.");
 });

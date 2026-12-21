@@ -39,6 +39,45 @@ function save() {
 }
 
 const saved = loadSaved();
+
+/* ---------- stations the listener added ---------- */
+// Kept per city under saved.custom, e.g. { chicago: [{ band, freq, call, ... }] }.
+// They join the city's list before presets are checked, so a preset can hold one.
+const CALL_MAX = 12;
+const FREQ_RANGE = { FM: { min: 76, max: 108 }, AM: { min: 530, max: 1710 } };
+
+function cleanStation(x) {
+  if (!x || typeof x !== "object") return null;
+  const band = x.band === "AM" ? "AM" : x.band === "FM" ? "FM" : null;
+  const r = band && FREQ_RANGE[band];
+  const freq = Number(x.freq);
+  const call = typeof x.call === "string" ? x.call.trim().toUpperCase().slice(0, CALL_MAX) : "";
+  const str = (v, n) => typeof v === "string" ? v.trim().slice(0, n) : "";
+  if (!r || !(freq >= r.min && freq <= r.max) || !call || !/^https?:\/\/\S+$/i.test(str(x.url, 2000))) return null;
+  return { band, freq: band === "FM" ? Math.round(freq * 10) / 10 : Math.round(freq), call,
+           name: str(x.name, 60) || call, genre: str(x.genre, 40), url: str(x.url, 2000), site: str(x.site, 2000), custom: true };
+}
+
+if (saved.custom && typeof saved.custom === "object") {
+  for (const c of CITIES) {
+    const list = saved.custom[c.id];
+    if (!Array.isArray(list)) continue;
+    for (const x of list) {
+      const s = cleanStation(x);
+      if (s && !c.stations.some(o => o.call === s.call)) c.stations.push(s);
+    }
+  }
+}
+
+function customStations() {
+  const out = {};
+  for (const c of CITIES) {
+    const list = c.stations.filter(s => s.custom)
+      .map(s => ({ band: s.band, freq: s.freq, call: s.call, name: s.name, genre: s.genre, url: s.url, site: s.site || "" }));
+    if (list.length) out[c.id] = list;
+  }
+  return out;
+}
 const lastCall = (saved.last && typeof saved.last === "object") ? saved.last : {};
 const bankOf = (saved.bank && typeof saved.bank === "object") ? saved.bank : {};
 const presets = {};
@@ -73,6 +112,7 @@ const dead = (saved.dead && typeof saved.dead === "object") ? saved.dead : {};
 for (const c of CITIES) for (const s of c.stations) {
   s.orig = {};
   EDITABLE.forEach(f => { s.orig[f] = s[f] || ""; });
+  if (s.custom) continue;
   const e = edits[keyOf(c, s)];
   if (e && typeof e === "object") EDITABLE.forEach(f => { if (typeof e[f] === "string") s[f] = e[f]; });
 }
@@ -88,7 +128,7 @@ function setDead(c, s, on) {
   }
 }
 
-const settingsObject = () => ({ city: city.id, last: lastCall, volume, muted, bank: bankOf, presets, labels, edits, dead, theme });
+const settingsObject = () => ({ city: city.id, last: lastCall, volume, muted, bank: bankOf, presets, labels, edits, dead, custom: customStations(), theme });
 const cityPresets = () => presets[city.id] || (presets[city.id] = defaultPresets(city));
 const setLabels = () => (labels[city.id] || (labels[city.id] = SETS.map(() => Array(6).fill("")))).at(bank());
 const bank = () => { const b = bankOf[city.id]; return (b >= 0 && b < SETS.length) ? b : 0; };
@@ -99,4 +139,4 @@ let city = cityById(saved.city) || cityById(DEFAULT_CITY) || CITIES.at(0);
 let current = firstStation(city);
 let volume = (typeof saved.volume === "number" && saved.volume >= 0 && saved.volume <= 100) ? saved.volume : 60;
 let muted = !!saved.muted;
-let theme = typeof saved.theme === "string" ? saved.theme : "amber";
+let theme = typeof saved.theme === "string" ? saved.theme : "amber";
